@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --lumen-bg: #f4f4f6;
+    --lumen-surface: #ffffff;
+    --lumen-surface-elevated: #f8f9fb;
+    --lumen-border: #e2e5ec;
+    --lumen-text: #111827;
+    --lumen-text-muted: #525d72;
+    --lumen-accent: #d97706;
+    --lumen-canvas-bg: #e8eaef;
+  }
+
+  [data-theme="sepia"] {
+    --lumen-bg: #f3ecde;
+    --lumen-surface: #faf4e8;
+    --lumen-surface-elevated: #efe6d3;
+    --lumen-border: #dfd3bc;
+    --lumen-text: #2c2419;
+    --lumen-text-muted: #6e5e49;
+    --lumen-accent: #b45309;
+    --lumen-canvas-bg: #e7decb;
+  }
+
+  [data-theme="dark"] {
+    --lumen-bg: #111318;
+    --lumen-surface: #171a21;
+    --lumen-surface-elevated: #1e222c;
+    --lumen-border: #2a303d;
+    --lumen-text: #e8ecf4;
+    --lumen-text-muted: #8b95a8;
+    --lumen-accent: #f59e0b;
+    --lumen-canvas-bg: #0c0e12;
+  }
+
+  [data-theme="midnight"] {
+    --lumen-bg: #050608;
+    --lumen-surface: #0b0d11;
+    --lumen-surface-elevated: #12151c;
+    --lumen-border: #1e2330;
+    --lumen-text: #e2e8f0;
+    --lumen-text-muted: #7c879b;
+    --lumen-accent: #f59e0b;
+    --lumen-canvas-bg: #000000;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--lumen-bg);
+    color: var(--lumen-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--lumen-text-muted) 28%, transparent);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--lumen-text-muted) 48%, transparent);
+}
+
+/* PDF Canvas Smart Reading Filters */
+.pdf-canvas-light {
+  filter: none;
+}
+
+.pdf-canvas-sepia {
+  filter: sepia(0.28) contrast(0.96) brightness(0.97);
+}
+
+.pdf-canvas-dark {
+  filter: invert(0.91) hue-rotate(180deg) contrast(0.95) brightness(0.94);
+}
+
+.pdf-canvas-midnight {
+  filter: invert(0.96) hue-rotate(180deg) contrast(1.03) brightness(0.88);
+}
+
+/* PDF.js TextLayer exact alignment styles */
+.lumen-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  z-index: 20;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.lumen-text-layer span,
+.lumen-text-layer br {
+  color: transparent;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0% 0%;
+}
+
+.lumen-text-layer ::selection {
+  background: rgba(245, 158, 11, 0.35);
+  color: transparent;
+}
+
+/* Markdown + KaTeX Note Rendering */
+.lumen-prose {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--lumen-text);
+}
+
+.lumen-prose p {
+  margin: 0.4em 0;
+}
+
+.lumen-prose p:first-child {
+  margin-top: 0;
+}
+
+.lumen-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.lumen-prose ul,
+.lumen-prose ol {
+  padding-left: 1.25rem;
+  margin: 0.4em 0;
+}
+
+.lumen-prose ul {
+  list-style-type: disc;
+}
+
+.lumen-prose ol {
+  list-style-type: decimal;
+}
+
+.lumen-prose strong {
+  font-weight: 600;
+}
+
+.lumen-prose blockquote {
+  border-left: 2px solid var(--lumen-accent);
+  padding-left: 0.75rem;
+  margin: 0.5rem 0;
+  color: var(--lumen-text-muted);
+}
+
+.lumen-code-block {
+  position: relative;
+  background: color-mix(in srgb, var(--lumen-bg) 85%, #000 15%);
+  border: 1px solid var(--lumen-border);
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.lumen-code-lang {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lumen-text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.lumen-inline-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82em;
+  background: color-mix(in srgb, var(--lumen-text-muted) 16%, transparent);
+  padding: 0.1rem 0.32rem;
+  border-radius: 0.25rem;
+}
+
+.lumen-math-block {
+  overflow-x: auto;
+  margin: 0.55rem 0;
+  padding: 0.25rem 0;
+  text-align: center;
+}
