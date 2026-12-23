@@ -27,7 +27,6 @@ interface LibraryViewProps {
   onThemeChange: (theme: ReadingTheme) => void;
   onOpenBook: (bookId: string) => void;
   onImportFiles: (files: FileList) => void;
-  onOpenSampleTextbook: () => void;
   onDeleteBook: (bookId: string) => void;
   importing: boolean;
 }
@@ -46,7 +45,6 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
   onThemeChange,
   onOpenBook,
   onImportFiles,
-  onOpenSampleTextbook,
   onDeleteBook,
   importing,
 }) => {
@@ -164,17 +162,8 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
               <button
                 type="button"
                 disabled={importing}
-                onClick={onOpenSampleTextbook}
-                className="flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2 text-xs font-semibold text-amber-400 transition-colors hover:bg-amber-500/20 disabled:opacity-60"
-              >
-                <BookOpen className="h-3.5 w-3.5" />
-                Open Sample CS Textbook
-              </button>
-              <button
-                type="button"
-                disabled={importing}
                 onClick={() => fileInputRef.current?.click()}
-                className="flex items-center gap-1.5 rounded-xl border border-[var(--lumen-border)] bg-[var(--lumen-surface-elevated)] px-4 py-2 text-xs font-medium text-[var(--lumen-text)] hover:border-[var(--lumen-accent)]/50"
+                className="flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-semibold text-slate-950 shadow-sm transition-colors hover:bg-amber-400 disabled:opacity-60"
               >
                 <Upload className="h-3.5 w-3.5" />
                 Import Local PDF
@@ -196,8 +185,7 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
             <p className="text-sm font-medium text-[var(--lumen-text)]">Your shelf is empty</p>
             <p className="mt-1 text-xs text-[var(--lumen-text-muted)]">
               Drag &amp; drop a PDF textbook anywhere on this page, or click{' '}
-              <strong className="text-amber-400">Open Sample CS Textbook</strong> above to explore
-              Lumen right away.
+              <strong className="text-amber-400">Import Local PDF</strong> above to get started.
             </p>
           </div>
         ) : (
@@ -229,12 +217,6 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                       />
                     ) : (
                       <BookOpen className="h-12 w-12 text-[var(--lumen-text-muted)]/40" />
-                    )}
-
-                    {book.isSample && (
-                      <span className="absolute left-3 top-3 rounded-full bg-amber-500/90 px-2 py-0.5 text-[10px] font-bold text-slate-950">
-                        Sample Textbook
-                      </span>
                     )}
 
                     <button

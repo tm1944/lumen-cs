@@ -68,7 +68,7 @@ export const App: React.FC = () => {
     async (
       buffer: ArrayBuffer,
       fileName: string,
-      opts?: { title?: string; isSample?: boolean; openImmediately?: boolean }
+      opts?: { title?: string; openImmediately?: boolean }
     ) => {
       const pdfDoc = await loadPdfDocument(buffer);
       const pageCount = pdfDoc.numPages;
@@ -90,7 +90,6 @@ export const App: React.FC = () => {
         visitedPages: [1],
         readingSeconds: 0,
         coverDataUrl,
-        isSample: opts?.isSample,
         addedAt: now,
         lastOpenedAt: now,
       };
@@ -137,28 +136,6 @@ export const App: React.FC = () => {
     setActiveBook({ meta: updated, data });
   }, [books]);
 
-  const handleOpenSampleTextbook = useCallback(async () => {
-    const existingSample = books.find((b) => b.isSample);
-    if (existingSample) {
-      await handleOpenBook(existingSample.id);
-      return;
-    }
-
-    setImporting(true);
-    try {
-      const res = await fetch('/sample-cs-fundamentals.pdf');
-      if (!res.ok) throw new Error('Could not fetch sample textbook PDF');
-      const buffer = await res.arrayBuffer();
-      await importBufferAsBook(buffer, 'sample-cs-fundamentals.pdf', {
-        title: 'Fundamentals of Computer Science',
-        isSample: true,
-        openImmediately: true,
-      });
-    } finally {
-      setImporting(false);
-    }
-  }, [books, handleOpenBook, importBufferAsBook]);
-
   const handleDeleteBook = useCallback(
     async (bookId: string) => {
       await deleteBook(bookId);
@@ -201,7 +178,6 @@ export const App: React.FC = () => {
       onThemeChange={updateTheme}
       onOpenBook={(id) => void handleOpenBook(id)}
       onImportFiles={(files) => void handleImportFiles(files)}
-      onOpenSampleTextbook={() => void handleOpenSampleTextbook()}
       onDeleteBook={(id) => void handleDeleteBook(id)}
       importing={importing}
     />

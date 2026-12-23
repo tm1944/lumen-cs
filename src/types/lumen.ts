@@ -139,7 +139,6 @@ export interface BookMeta {
   visitedPages: number[];
   readingSeconds: number;
   coverDataUrl?: string;
-  isSample?: boolean;
   addedAt: number;
   lastOpenedAt: number;
 }

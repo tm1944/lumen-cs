@@ -19,7 +19,6 @@
 - **Pomodoro Study Timer & Progress Tracking**: Built-in 25/5 focus timer, pages explored %, and total reading time per textbook.
 - **Export Study Guide**: Export all highlights, notes, bookmarks, and flashcards to clean **Markdown** (Obsidian/Notion/GitHub ready) or **JSON** backup.
 - **100% Local Persistence**: Textbooks, covers, highlights, notes, and bookmarks are stored locally in IndexedDB — no cloud account required.
-- **Bundled Sample CS Textbook**: Includes an 8-chapter *Fundamentals of Computer Science* PDF so you can test every feature immediately.
 
 ## Getting Started
 
@@ -28,14 +27,13 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173` in your browser, click **Open Sample CS Textbook**, or drag and drop any local PDF onto the shelf.
+Open `http://localhost:5173` in your browser and drag and drop any local PDF onto the shelf (or click **Import Local PDF**).
 
 ## Scripts
 
 - `npm run dev` — Start Vite development server
 - `npm run build` — Type-check with TypeScript and build production bundle
 - `npm test` — Run unit tests with Vitest
-- `npm run generate:sample` — Regenerate the bundled CS Fundamentals sample PDF
 
 ## Keyboard Shortcuts
 

@@ -9,8 +9,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest",
-    "generate:sample": "node scripts/generate-sample-pdf.mjs"
+    "test:watch": "vitest"
   },
   "dependencies": {
     "idb": "^8.0.2",
@@ -27,7 +26,6 @@
     "@types/react": "^19.0.6",
     "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "^4.3.4",
-    "pdf-lib": "^1.17.1",
     "tailwindcss": "^4.0.9",
     "typescript": "^5.7.3",
     "vite": "^6.1.1",
