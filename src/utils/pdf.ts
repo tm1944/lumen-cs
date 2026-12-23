@@ -37,7 +37,7 @@ async function resolveDestPage(
 ): Promise<number | null> {
   try {
     if (!dest) return null;
-    let resolved = dest;
+    let resolved: string | unknown[] | null | undefined = dest;
     if (typeof resolved === 'string') {
       resolved = await pdfDoc.getDestination(resolved);
     }
