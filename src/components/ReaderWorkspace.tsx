@@ -470,7 +470,7 @@ export const ReaderWorkspace: React.FC<ReaderWorkspaceProps> = ({
         onZoomChange(Math.max(0.6, Number((zoom - 0.15).toFixed(2))));
       } else if (e.key === '0') {
         e.preventDefault();
-        onZoomChange(1.15);
+        onZoomChange(1.0);
       } else if (e.key === 'd') {
         e.preventDefault();
         const nextIdx = (THEME_ORDER.indexOf(theme) + 1) % THEME_ORDER.length;
@@ -630,7 +630,7 @@ export const ReaderWorkspace: React.FC<ReaderWorkspaceProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => onZoomChange(1.15)}
+              onClick={() => onZoomChange(1.0)}
               title="Reset zoom (0)"
               className="px-1.5 font-mono text-[11px] text-[var(--lumen-text-muted)] hover:text-[var(--lumen-text)]"
             >

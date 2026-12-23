@@ -230,6 +230,18 @@ export const PdfPageView: React.FC<PdfPageViewProps> = ({
         className={`block transition-[filter] duration-200 ${canvasFilterClass}`}
       />
 
+      {/* Warm cream paper tint for Sepia mode (since CSS sepia() leaves pure white untinted) */}
+      {theme === 'sepia' && !peekOriginal && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[5]"
+          style={{
+            backgroundColor: 'rgba(238, 220, 182, 0.38)',
+            mixBlendMode: 'multiply',
+          }}
+        />
+      )}
+
       {/* Semantic Highlight Overlays (un-inverted, always vibrant) */}
       <div className="pointer-events-none absolute inset-0 z-10">
         {highlights.map((hl) => {

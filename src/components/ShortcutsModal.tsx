@@ -9,7 +9,7 @@ const SHORTCUTS = [
   { keys: ['←', '→'], desc: 'Previous / Next page' },
   { keys: ['J', 'K'], desc: 'Next / Previous page (Vim style)' },
   { keys: ['+', '-'], desc: 'Zoom in / Zoom out' },
-  { keys: ['0'], desc: 'Reset zoom to 115%' },
+  { keys: ['0'], desc: 'Reset zoom to 100%' },
   { keys: ['D'], desc: 'Cycle reading theme (Light → Sepia → Dark → Midnight)' },
   { keys: ['O'], desc: 'Toggle Peek Original Colors (for diagrams & figures)' },
   { keys: ['B'], desc: 'Toggle bookmark on current page' },

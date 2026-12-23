@@ -40,7 +40,7 @@ const PREFS_KEY = 'lumen-preferences-v1';
 
 export const DEFAULT_PREFERENCES: UserPreferences = {
   theme: 'dark',
-  zoom: 1.15,
+  zoom: 1.0,
   sidebarOpen: true,
   pomodoroMinutes: 25,
   breakMinutes: 5,
